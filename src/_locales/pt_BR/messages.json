@@ -1,0 +1,107 @@
+{
+  "description": {
+    "message": "Salve no Spotify a música que você ouve no YouTube ou em rádios web. Um clique."
+  },
+  "save": {
+    "message": "Salvar em Músicas Curtidas"
+  },
+  "inLiked": {
+    "message": "Em Músicas Curtidas"
+  },
+  "hide": {
+    "message": "Ocultar"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "connecting": {
+    "message": "Entre no Spotify para salvar"
+  },
+  "connectingTerms": {
+    "message": "Você só faz isso de vez em quando. Ao conectar, você aceita os"
+  },
+  "terms": {
+    "message": "Termos e privacidade"
+  },
+  "saved": {
+    "message": "Adicionada às Músicas Curtidas"
+  },
+  "already": {
+    "message": "Já está nas Músicas Curtidas"
+  },
+  "removed": {
+    "message": "Removida das Músicas Curtidas"
+  },
+  "openSpotify": {
+    "message": "ABRIR SPOTIFY"
+  },
+  "searchSpotify": {
+    "message": "BUSCAR NO SPOTIFY"
+  },
+  "undo": {
+    "message": "Desfazer"
+  },
+  "notFound": {
+    "message": "Música não encontrada"
+  },
+  "notFoundText": {
+    "message": "Não achamos uma opção segura, então nada foi salvo."
+  },
+  "loginCancelled": {
+    "message": "Login não concluído"
+  },
+  "loginCancelledText": {
+    "message": "Clique no botão para tentar de novo."
+  },
+  "error_offline": {
+    "message": "Sem conexão"
+  },
+  "error_offline_text": {
+    "message": "Verifique sua internet e tente de novo."
+  },
+  "error_not_allowed": {
+    "message": "O Spotify recusou esta conta"
+  },
+  "error_not_allowed_text": {
+    "message": "O Keeptune está em teste. Esta conta ainda não está na lista."
+  },
+  "error_too_many": {
+    "message": "O Spotify está ocupado"
+  },
+  "error_too_many_text": {
+    "message": "Espere um minuto e tente de novo."
+  },
+  "error_login_expired": {
+    "message": "Seu login terminou"
+  },
+  "error_login_expired_text": {
+    "message": "Clique no botão para entrar de novo."
+  },
+  "error_spotify_down": {
+    "message": "O Spotify não respondeu"
+  },
+  "error_spotify_down_text": {
+    "message": "Tente de novo em instantes."
+  },
+  "error_reloaded": {
+    "message": "O Keeptune foi atualizado"
+  },
+  "error_reloaded_text": {
+    "message": "Recarregue esta página para continuar."
+  },
+  "showHere": {
+    "message": "Mostrar neste site"
+  },
+  "popupStart": {
+    "message": "Toque uma música no YouTube ou em uma rádio web. O botão aparece na página."
+  },
+  "popupConnected": {
+    "message": "Conectado ao Spotify. Toque uma música e clique no botão da página."
+  },
+  "connect": {
+    "message": "Conectar Spotify"
+  },
+  "disconnect": {
+    "message": "Desconectar Spotify"
+  }
+}

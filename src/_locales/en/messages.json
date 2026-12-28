@@ -1,0 +1,107 @@
+{
+  "description": {
+    "message": "Save the song you are hearing on YouTube or web radio to your Spotify Liked Songs. One click."
+  },
+  "save": {
+    "message": "Save to Liked Songs"
+  },
+  "inLiked": {
+    "message": "In Liked Songs"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "connecting": {
+    "message": "Log in to Spotify to save"
+  },
+  "connectingTerms": {
+    "message": "You only do this once in a while. When you connect, you accept the"
+  },
+  "terms": {
+    "message": "Terms and privacy"
+  },
+  "saved": {
+    "message": "Added to Liked Songs"
+  },
+  "already": {
+    "message": "Already in Liked Songs"
+  },
+  "removed": {
+    "message": "Removed from Liked Songs"
+  },
+  "openSpotify": {
+    "message": "OPEN SPOTIFY"
+  },
+  "searchSpotify": {
+    "message": "SEARCH ON SPOTIFY"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "notFound": {
+    "message": "Song not found"
+  },
+  "notFoundText": {
+    "message": "We found no safe match, so nothing was saved."
+  },
+  "loginCancelled": {
+    "message": "Login not finished"
+  },
+  "loginCancelledText": {
+    "message": "Click the button to try again."
+  },
+  "error_offline": {
+    "message": "No connection"
+  },
+  "error_offline_text": {
+    "message": "Check your internet and try again."
+  },
+  "error_not_allowed": {
+    "message": "Spotify refused this account"
+  },
+  "error_not_allowed_text": {
+    "message": "Keeptune is in testing. This account is not on the test list yet."
+  },
+  "error_too_many": {
+    "message": "Spotify is busy"
+  },
+  "error_too_many_text": {
+    "message": "Wait a minute and try again."
+  },
+  "error_login_expired": {
+    "message": "Your login ended"
+  },
+  "error_login_expired_text": {
+    "message": "Click the button to log in again."
+  },
+  "error_spotify_down": {
+    "message": "Spotify did not answer"
+  },
+  "error_spotify_down_text": {
+    "message": "Try again in a moment."
+  },
+  "error_reloaded": {
+    "message": "Keeptune was updated"
+  },
+  "error_reloaded_text": {
+    "message": "Reload this page to use it again."
+  },
+  "showHere": {
+    "message": "Show on this site"
+  },
+  "popupStart": {
+    "message": "Play a song on YouTube or a web radio. The button shows up on the page."
+  },
+  "popupConnected": {
+    "message": "Connected to Spotify. Play a song and click the button on the page."
+  },
+  "connect": {
+    "message": "Connect Spotify"
+  },
+  "disconnect": {
+    "message": "Disconnect Spotify"
+  }
+}

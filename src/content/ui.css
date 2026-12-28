@@ -1,0 +1,149 @@
+:host { all: initial; }
+
+.root {
+  --surface: rgb(255 255 255 / 0.86);
+  --text: #1d1d1f;
+  --muted: #5c5c61;
+  --fill: rgb(0 0 0 / 0.06);
+  --fill-strong: rgb(0 0 0 / 0.1);
+  --image-line: rgb(0 0 0 / 0.1);
+  --good: #c5350f;
+  --shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08), 0 10px 32px rgb(0 0 0 / 0.16);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  position: fixed;
+  inset: auto max(20px, env(safe-area-inset-right)) var(--bottom, 24px) auto;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+  color: var(--text);
+  font: 400 14px/1.35 system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .root {
+    --surface: rgb(38 38 40 / 0.86);
+    --text: #f5f5f7;
+    --muted: #b0b0b6;
+    --fill: rgb(255 255 255 / 0.1);
+    --fill-strong: rgb(255 255 255 / 0.17);
+    --image-line: rgb(255 255 255 / 0.1);
+    --good: #ff8b6e;
+    --shadow: 0 0 0 0.5px rgb(255 255 255 / 0.16), 0 2px 6px rgb(0 0 0 / 0.3), 0 10px 32px rgb(0 0 0 / 0.4);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.card, .pill {
+  pointer-events: auto;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  opacity: 1;
+  translate: 0;
+  transition: opacity 0.22s ease-out, translate 0.22s ease-out;
+}
+@starting-style { .card, .pill { opacity: 0; translate: 0 8px; } }
+.closing { opacity: 0; translate: 0 4px; pointer-events: none; }
+
+/* Button */
+.pill { display: flex; align-items: center; border-radius: 24px; padding: 2px; }
+.save {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 22px;
+  transition: scale 0.15s var(--ease), background-color 0.15s;
+}
+.save:hover { background: var(--fill); }
+.save:active { scale: 0.96; }
+.save[aria-disabled="true"] { cursor: default; }
+.icon { position: relative; flex: none; width: 44px; height: 44px; }
+.icon svg {
+  position: absolute;
+  inset: 11px;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transition: opacity 0.3s var(--ease), scale 0.3s var(--ease), filter 0.3s var(--ease);
+}
+.pill[data-state="idle"] .plus, .pill[data-state="busy"] .spin, .pill[data-state="done"] .check {
+  opacity: 1; scale: 1; filter: blur(0);
+}
+.pill[data-state="done"] .check { color: var(--good); }
+.pill[data-state="busy"] .spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+
+.label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 0.28s var(--ease); }
+.label > span { overflow: hidden; min-width: 0; text-align: start; opacity: 0; transition: opacity 0.2s; }
+.label b, .label small { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-inline-end: 12px; }
+.label b { font-weight: 600; font-size: 13px; }
+.label small { font-size: 12px; color: var(--muted); }
+.close { display: grid; place-items: center; width: 0; height: 44px; overflow: hidden; border-radius: 22px; color: var(--muted); opacity: 0; transition: opacity 0.15s, background-color 0.15s; }
+.close:hover { background: var(--fill); color: var(--text); }
+.pill:is(:hover, :focus-within, .open) .label { grid-template-columns: 1fr; }
+.pill:is(:hover, :focus-within, .open) .label > span { opacity: 1; }
+.pill:is(:hover, :focus-within) .close { width: 40px; opacity: 1; }
+.close svg, .card-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Result */
+.card { position: relative; width: 320px; max-width: 100%; border-radius: 20px; padding: 12px; }
+.card-close { position: absolute; inset: 0 0 auto auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 20px; color: var(--muted); }
+.card-close:hover { color: var(--text); background: var(--fill); }
+.heading { margin: 0; padding: 2px 32px 0 4px; font-weight: 600; text-wrap: balance; }
+.text { margin: 4px 0 0; padding: 0 4px; color: var(--muted); font-size: 13px; text-wrap: pretty; }
+.text a { color: var(--text); }
+.track { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 0 4px; }
+/* Spotify: keep the cover whole, with 4px corners and nothing on top. */
+.cover { flex: none; width: 56px; height: 56px; border-radius: 4px; outline: 1px solid var(--image-line); outline-offset: -1px; }
+.names { min-width: 0; overflow-wrap: anywhere; }
+.names b { display: block; font-weight: 600; }
+.names span { color: var(--muted); font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.action {
+  display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 6px 14px; border-radius: 12px; background: var(--fill);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: scale 0.15s var(--ease), background-color 0.15s;
+}
+.action:hover { background: var(--fill-strong); }
+.action:active { scale: 0.96; }
+.action svg { width: 21px; height: 21px; fill: currentColor; flex: none; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .pill, .closing { translate: none; transition-duration: 0.1s; }
+  @starting-style { .card, .pill { translate: none; } }
+  .icon svg { scale: 1; filter: none; transition-duration: 0.1s; }
+  .label { transition: none; }
+  .save:active, .action:active { scale: 1; }
+  .pill[data-state="busy"] .spin { animation-duration: 2.4s; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .root { --surface: #fff; }
+  .card, .pill { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  @media (prefers-color-scheme: dark) { .root { --surface: #262628; } }
+}
+@media (forced-colors: active) { .card, .pill, .action { border: 1px solid; } }
+@media print { .root { display: none; } }
