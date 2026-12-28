@@ -1,0 +1,11 @@
+{
+  "chrome": {
+    "devExtensionId": "kfpcjhjjmdciogfhbhaplfildjlplcgm",
+    "manifestKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnCjP4q3ZLP9eJaOBsjwSL1rCGPBhi5GAbep55HrZ9Xg07eKMtEz9HYcIWVuSXRqpiRLHbFAO6EZJSmD9nM7PPM75/ob5G3QKoVi8JVgQCJkpDooSVCl2xhhQMH4Co4rCmI62AX4zplviYxT7xkhuPgvv5ueIH/DQJD6BLrQ5yDqDUvmfyph46Ni4X0aCDV9+JYfS6M2RxUWdAv5MVjeHtAYAbtcIy+GRKOaJsv7zqUoNFNWoKjkTU36GYFT6yJ8E1D6azadGEgUkw5NqvRlXxn2w+TXoKACFi1c9VeMbWbMkAM/d9lQqT+BchRpU33+eZQ2coL18Kq4VCykvSYw0ZwIDAQAB",
+    "redirectUri": "https://kfpcjhjjmdciogfhbhaplfildjlplcgm.chromiumapp.org/callback"
+  },
+  "firefox": {
+    "geckoId": "keeptune@joelsouza.com",
+    "redirectUri": "https://ba754623a42b7c8d16bc67cc35aab48631771b0a.extensions.allizom.org/callback"
+  }
+}
