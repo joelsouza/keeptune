@@ -108,8 +108,10 @@ button { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
 
 /* Result */
 .card { position: relative; width: 320px; max-width: 100%; border-radius: 20px; padding: 12px; }
-.card-close { position: absolute; inset: 0 0 auto auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 20px; color: var(--muted); }
-.card-close:hover { color: var(--text); background: var(--fill); }
+/* The click area is 40px. The visible circle is 32px, so it follows the card corner with an even 4px gap. */
+.card-close { position: absolute; inset: 0 0 auto auto; width: 40px; height: 40px; padding: 4px; background-clip: content-box; display: grid; place-items: center; border-radius: 20px; color: var(--muted); }
+.card-close:hover { color: var(--text); background-color: var(--fill); }
+.card-close:focus-visible { outline-offset: -4px; }
 .heading { margin: 0; padding: 2px 32px 0 4px; font-weight: 600; text-wrap: balance; }
 .text { margin: 4px 0 0; padding: 0 4px; color: var(--muted); font-size: 13px; text-wrap: pretty; }
 .text a { color: var(--text); }
