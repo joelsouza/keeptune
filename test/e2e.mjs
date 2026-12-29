@@ -89,7 +89,18 @@ try {
   await shot("1-button");
   step("the button shows up when the music starts, on a page with a strict security policy");
 
-  await save.click();
+  // A person points at the "+" of the closed button, waits for it to open, and clicks.
+  await tab.waitForFunction(() => !document.querySelector("keeptune-button").shadowRoot.querySelector(".pill.open"));
+  await tab.waitForTimeout(400);
+  const plus = await tab.locator("keeptune-button .icon").boundingBox();
+  const point = [plus.x + plus.width / 2, plus.y + plus.height / 2];
+  await tab.mouse.move(...point);
+  await tab.waitForTimeout(400);
+  await shot("1b-hover");
+  assert.ok(await tab.evaluate(([x, y]) => Boolean(document.querySelector("keeptune-button").shadowRoot.elementFromPoint(x, y)?.closest(".icon")), point));
+  step("the + stays under the pointer when the button opens");
+
+  await tab.mouse.click(...point);
   await heading.filter({ hasText: "Log in to Spotify" }).waitFor();
   await shot("2-login");
   await heading.filter({ hasText: "Added to Liked Songs" }).waitFor();
