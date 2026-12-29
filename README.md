@@ -2,6 +2,8 @@
 
 Saves the song playing on YouTube or web radio to your Spotify Liked Songs.
 
+![A song plays on a web radio. One click on the button saves it to Spotify Liked Songs.](docs/demo.gif)
+
 ## Build
 
 Needs Node.js 20 or later. There is nothing to install first.
