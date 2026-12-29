@@ -98,6 +98,13 @@ try {
   assert.ok(await worker.evaluate(() => saved));
   step("first click logs in and saves, with the cover");
 
+  const visibleIcon = (svg) => { const { opacity, width } = getComputedStyle(svg); return { opacity, width }; };
+  assert.deepEqual(await tab.locator("keeptune-button .card:not(.closing) .card-close svg").evaluate(visibleIcon), { opacity: "1", width: "14px" });
+  await save.hover();
+  await tab.waitForTimeout(400);
+  assert.deepEqual(await tab.locator("keeptune-button .pill .close svg").evaluate(visibleIcon), { opacity: "1", width: "14px" });
+  step("both close buttons show their icon");
+
   await tab.locator("keeptune-button .action", { hasText: "Undo" }).click();
   await heading.filter({ hasText: "Removed" }).waitFor();
   assert.equal(await worker.evaluate(() => saved), false);
