@@ -55,7 +55,9 @@ try {
   await worker.evaluate((image) => {
     globalThis.calls = [];
     globalThis.saved = false;
+    globalThis.logins = 0;
     chrome.identity.launchWebAuthFlow = async ({ url }) => {
+      logins++;
       await new Promise((done) => setTimeout(done, 1200));
       return `https://x/callback?code=1&state=${new URL(url).searchParams.get("state")}`;
     };
@@ -102,12 +104,19 @@ try {
 
   await tab.mouse.click(...point);
   await heading.filter({ hasText: "Log in to Spotify" }).waitFor();
-  await shot("2-login");
+  await shot("2-consent");
+  await tab.waitForTimeout(500);
+  assert.deepEqual(await worker.evaluate(() => [logins, calls]), [0, []]);
+  assert.match(await tab.locator("keeptune-button .card .text a").getAttribute("href"), /pages\/legal\.html$/);
+  step("nothing goes to Spotify before the person accepts the terms");
+  await tab.locator("keeptune-button .card:not(.closing) .action", { hasText: "Connect Spotify" }).click();
+  await tab.locator("keeptune-button .card:not(.closing) .text", { hasText: "Finish the login" }).waitFor();
+  await shot("2b-login");
   await heading.filter({ hasText: "Added to Liked Songs" }).waitFor();
   await shot("3-saved");
   assert.equal(await tab.locator("keeptune-button .cover").evaluate((c) => c.width), 128);
   assert.ok(await worker.evaluate(() => saved));
-  step("first click logs in and saves, with the cover");
+  step("connect logs in and saves, with the cover");
 
   const visibleIcon = (svg) => { const { opacity, width } = getComputedStyle(svg); return { opacity, width }; };
   assert.deepEqual(await tab.locator("keeptune-button .card:not(.closing) .card-close svg").evaluate(visibleIcon), { opacity: "1", width: "14px" });
@@ -143,6 +152,8 @@ try {
   await popup.click("#account");
   await popup.locator("#account", { hasText: /^Connect/ }).waitFor();
   assert.deepEqual(await worker.evaluate(() => chrome.storage.local.get("session")), {});
+  await popup.locator("#consent", { hasText: "Terms and privacy" }).waitFor();
+  if (shots) { await popup.mouse.move(1, 299); await popup.waitForTimeout(400); await popup.screenshot({ path: join(shots, "6-popup-consent.png") }); }
   step("disconnect deletes the login");
   await popup.evaluate(() => chrome.storage.local.set({ blockedSites: ["127.0.0.1"] }));
   await save.waitFor({ state: "detached" });

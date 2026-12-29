@@ -9,6 +9,8 @@ function draw() {
   $("account").textContent = t(connected ? "disconnect" : "connect");
   $("account").classList.toggle("primary", !connected);
   $("account").hidden = false;
+  $("consent").hidden = connected;
+  document.querySelector("footer").hidden = !connected; // The consent text has the same link.
 }
 
 $("account").addEventListener("click", async () => {

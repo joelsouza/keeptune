@@ -22,15 +22,20 @@
   async function save() {
     const current = song;
     const id = ++request;
-    const { connected } = await send({ type: "status" });
-    ui.busy(connected);
+    const status = await send({ type: "status" });
+    if (id !== request) return;
+    if (status?.connected === false) return ui.askToConnect(() => finishSave(current, id, true));
+    await finishSave(current, id, false);
+  }
+  async function finishSave(current, id, loggingIn) {
+    ui.busy(loggingIn);
     const answer = await send({ type: "save", song: current });
     if (id === request) ui.result(answer ?? { status: "error" }, current);
   }
   async function undo(uri) {
     const current = song;
     const id = ++request;
-    ui.busy(true);
+    ui.busy(false);
     const answer = await send({ type: "undo", uri });
     if (id === request) ui.result(answer ?? { status: "error" }, current);
   }

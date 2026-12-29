@@ -17,8 +17,11 @@
   "connecting": {
     "message": "Entre no Spotify para salvar"
   },
-  "connectingTerms": {
-    "message": "Você só faz isso de vez em quando. Ao conectar, você aceita os"
+  "consent": {
+    "message": "Quando você clica no botão, o Keeptune envia o título e o artista da música ao Spotify. Ao conectar, você aceita os"
+  },
+  "waiting": {
+    "message": "Conclua o login na janela do Spotify."
   },
   "terms": {
     "message": "Termos e privacidade"

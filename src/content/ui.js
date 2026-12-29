@@ -135,15 +135,19 @@ globalThis.keeptuneUI = ({ onSave, onUndo, onClose }) => {
       host.remove();
     },
     isBusy: () => pill.dataset.state === "busy" || Boolean(card),
-    busy(connected) {
-      hideCard();
-      setState("busy");
-      if (connected) return;
-      // This is on screen while the Spotify login window is open.
+    // Nothing goes to Spotify before the person reads this and clicks "Connect".
+    askToConnect(onConnect) {
       showCard({
         heading: t("connecting"),
-        text: [t("connectingTerms"), " ", el("a", { href: chrome.runtime.getURL("pages/legal.html"), target: "_blank", rel: "noopener" }, t("terms"))],
+        text: [t("consent"), " ", el("a", { href: chrome.runtime.getURL("pages/legal.html"), target: "_blank", rel: "noopener" }, t("terms")), "."],
+        actions: [action(t("connect"), onConnect)],
       });
+      card.querySelector(".action").focus();
+    },
+    busy(loggingIn) {
+      hideCard();
+      setState("busy");
+      if (loggingIn) showCard({ heading: t("connecting"), text: t("waiting") });
     },
     result(answer, song) {
       const { status, track, code } = answer;

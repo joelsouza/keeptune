@@ -31,5 +31,7 @@ button:active { scale: 0.96; }
 button:disabled { opacity: 0.6; cursor: default; }
 button.primary { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#consent { font-size: 12px; }
+#consent a { color: var(--text); }
 footer a { color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
